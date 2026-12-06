@@ -1,0 +1,40 @@
+@MessagesWebApi_HostAddress = http://localhost:62616
+
+### Отримати всі повідомлення
+GET {{MessagesWebApi_HostAddress}}/api/messages
+Accept: application/json
+
+###
+
+### Отримати повідомлення з ID = 1
+GET {{MessagesWebApi_HostAddress}}/api/messages/1
+Accept: application/json
+
+###
+
+### Отримати повідомлення від конкретного відправника
+GET {{MessagesWebApi_HostAddress}}/api/messages/sender?address=user1@example.com
+Accept: application/json
+
+###
+
+### Додати нове повідомлення
+POST {{MessagesWebApi_HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "from": "student@example.com",
+  "text": "Тестове повідомлення з HTTP-файлу"
+}
+
+###
+
+### Видалити повідомлення з ID = 2
+DELETE {{MessagesWebApi_HostAddress}}/api/messages/2
+Accept: application/json
+
+###
+
+### Перевірити, що повідомлення з ID = 2 видалено
+GET {{MessagesWebApi_HostAddress}}/api/messages/2
+Accept: application/json
